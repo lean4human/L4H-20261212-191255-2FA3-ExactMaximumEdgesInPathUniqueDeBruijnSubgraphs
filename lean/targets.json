@@ -24,6 +24,30 @@
           "value": "精确求值规则能够确定每个有限字母表大小和维数下，满足游走唯一性时可以达到的最大边数。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one permits every ordered pair as a base edge. Equal walk endpoints and repeated vertices are allowed, and a one-letter alphabet is included. The zero parameter cases are outside the scope.",
+        "correspondence": {
+          "conclusion": "A uniform candidate value is attained and bounds every feasible edge set. A complete reader-facing answer must give the exact value rule.",
+          "correspondence": "Zero-based finite words identify with the paper words. A positive-dimensional overlap pair corresponds to one edge word, and isolated vertices can be adjoined without changing any positive walks or edge counts.",
+          "definitions": "Printed page two defines the overlap digraph, length of a walk, and uniqueness for each positive length and ordered endpoint pair.",
+          "hypotheses": "Alphabet size and dimension are positive. For every positive length, the two candidate walks use the same edge set and have identical ordered endpoints.",
+          "reviewer": "site-review-vcT20hOypoEcZiWQJKokHGmqhm4bu2D661q9KgXlzzo",
+          "scope": "This is the finite problem at all positive sizes and dimensions. The equivalent minimum full-capacity label problem for lengths at least two is credited to Hofmeister and coauthors. The asymptotic gain and exact limit density questions have separate conclusions.",
+          "source_statement": "Cao, Wei, and Zhang ask on printed page three, in Problem I.2, to find the finite maximum edge count at every positive pair of parameters."
+        },
+        "dependencies": "The target imports Mathlib for finite types and finite sets. The source correspondence uses the paper graph definitions and the edge-word identification on printed pages two and three.",
+        "domains": "Parameters and all counts are natural numbers. Vertices and directed edges are finite words, and the walk positions are indexed from zero through its length.",
+        "evidence": {
+          "audit_sha256": "b48bc99cd2ea0511990e53dba12e6afb6f68c7b9cf5f07adebaeadab5c88d655",
+          "owner_pull_request": 1,
+          "proposal_sha256": "42ab14f96aac07b4a48f96e20f43b326c14c130e2e3c45f81d25e55ca5d3291d"
+        },
+        "nonvacuity": "The empty selected edge set is feasible for every positive pair, and the graph also contains a constant-word loop. Finiteness yields existence of a maximum, while the paper asks for its exact value.",
+        "preparer": "site-publication-3226da689a61d6f8cd6c25253d384d7723a7ae20",
+        "reviewer": "site-review-vcT20hOypoEcZiWQJKokHGmqhm4bu2D661q9KgXlzzo",
+        "source_sha256": "c3c783a975552ca3c68f136c3634ab3594266457f01566962f593294428cdd89",
+        "target_digest": "6671462ed9e265383cb7ca20720161517f6cacc81ebb8db2cfe2927e77a5e1cd"
+      },
       "source": {
         "authors": [
           "Jiacheng Cao",
@@ -36,7 +60,7 @@
         "revision": "3226da689a61d6f8cd6c25253d384d7723a7ae20",
         "sha256": "c3c783a975552ca3c68f136c3634ab3594266457f01566962f593294428cdd89"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6671462ed9e265383cb7ca20720161517f6cacc81ebb8db2cfe2927e77a5e1cd"
     }
   }
