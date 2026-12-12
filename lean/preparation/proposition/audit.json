@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Alphabet size one and dimension one are included. The implications exempt pairs with a zero parameter.",
+      "clause": "positive-parameters",
+      "conclusion": "The attained bound and its universal comparison are required for each positive pair.",
+      "definitions": "The first parameter is alphabet size and the second is the dimension of the word graph.",
+      "dependencies": "The domain uses natural numbers and strict order. Any fixed-d limit belongs to a separate question.",
+      "hypotheses": "The two strict positivity premises are exactly the domain restrictions on the pair.",
+      "nonvacuity": "The positive domain includes the pair of ones, and the empty edge set is admissible at every pair.",
+      "quantifiers": "Both parameters range independently over all positive natural numbers, as in Problem I.2.",
+      "scope_and_credit": "Cao, Wei, and Zhang give the positive domain in the opening of Problem I.2 on printed page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At dimension one the vertices are single letters. An alphabet of size one supplies one constant word.",
+      "clause": "alphabet-and-vertices",
+      "conclusion": "The function type comprises exactly the vertices of the directed graph in Definition I.1.",
+      "definitions": "Adding one to the zero-based Fin indices and letters identifies these functions with words over the paper alphabet.",
+      "dependencies": "This is a finite reindexing using Mathlib finite types. It preserves equality of words and their entries.",
+      "hypotheses": "The assertion applies to positive alphabet size and dimension, so both coordinate sets are nonempty.",
+      "nonvacuity": "A positive alphabet contains a symbol that can fill every coordinate, giving a vertex at every allowed pair.",
+      "quantifiers": "Each vertex assigns an alphabet symbol to every one of the d coordinate positions.",
+      "scope_and_credit": "Definition I.1 on printed page two and the alphabet convention on printed page one fix the vertex model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension one leaves the overlap condition empty. Constant edge words yield loops and the encoding permits them.",
+      "clause": "directed-edges",
+      "conclusion": "The overlapping pairs and edge words correspond bijectively, preserving direction and counting each edge once.",
+      "definitions": "The source is the prefix and the target is the suffix of an edge word. The source followed by the last target letter recovers that word.",
+      "dependencies": "Definition I.1 gives adjacency. Theorem I.1 and the preliminaries explicitly identify edges with their words.",
+      "hypotheses": "Positive dimension provides a last target letter, and the pair must meet the stated overlap condition.",
+      "nonvacuity": "Every constant word of positive length over a positive alphabet yields an available directed loop.",
+      "quantifiers": "For any two vertices, every shared position of the source suffix and target prefix must agree.",
+      "scope_and_credit": "The directed overlap is defined on printed page two and the word representation is reiterated on page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated vertices and loops are allowed. At length zero the step condition is empty and uniqueness is imposed at positive lengths.",
+      "clause": "walks",
+      "conclusion": "The predicate is exactly the conjunction of the adjacency conditions for all successive pairs of vertices.",
+      "definitions": "An edge in the chosen finite set must join the vertex at each position to the next vertex in the sequence.",
+      "dependencies": "The step witnesses use the prefix and suffix edge identification from Definition I.1 and Theorem I.1.",
+      "hypotheses": "The edges are selected from the directed de Bruijn edges, and the uniqueness check uses positive lengths.",
+      "nonvacuity": "A selected loop supplies a walk at every positive length by repeating its vertex.",
+      "quantifiers": "A candidate sequence has one more vertex position than its length, with a membership witness at every step.",
+      "scope_and_credit": "The paragraph between Definitions I.1 and I.2 on printed page two defines the walks used here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The ordered endpoints may coincide, and the condition also allows lengths greater than the dimension.",
+      "clause": "walk-uniqueness",
+      "conclusion": "Equality of the entire vertex sequences expresses that at most one walk connects the given endpoints at that length.",
+      "definitions": "Both walks use the same selected edges. Their first and last positions encode the ordered pair of endpoints.",
+      "dependencies": "At positive dimension each possible ordered pair of adjacent vertices determines its unique edge word.",
+      "hypotheses": "Both sequences must be walks and their starting vertices and their terminal vertices must agree pairwise.",
+      "nonvacuity": "The empty edge set satisfies walk uniqueness since no positive walk can have its first edge in that set.",
+      "quantifiers": "For every positive length, the comparison ranges over every pair of vertex sequences at that length.",
+      "scope_and_credit": "Printed page two, Definition I.2, uses walks of every positive length and makes no distinctness assumption on endpoints.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value function is constrained at dimension one and is unrestricted when either parameter is zero.",
+      "clause": "candidate-exact-value",
+      "conclusion": "The proposition verifies the exact value specification. A complete answer gives a mathematical rule for obtaining the value from the parameters.",
+      "definitions": "The output denotes an edge count and is uniquely characterized on the positive domain by attainment and the universal upper bound.",
+      "dependencies": "The specification uses the graph and walk definitions on page two. A proof of a concrete rule also needs the two optimality obligations below.",
+      "hypotheses": "The value function is constrained at every positive alphabet size and dimension with no asymptotic hypothesis.",
+      "nonvacuity": "For each positive pair the feasible family is finite and contains the empty set. Existence alone does not furnish the requested value rule.",
+      "quantifiers": "A single candidate value function has one natural number output for each pair of input parameters.",
+      "scope_and_credit": "Printed page three asks to find the maximum for each finite pair. The following paragraph credits Huang and Zhan for dimension one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A subgraph with fewer vertices can be represented by adding its missing vertices as isolated vertices.",
+      "clause": "attainment",
+      "conclusion": "The witnessed cardinality equals the candidate value, so that bound is achieved by a feasible subgraph.",
+      "definitions": "The finite set consists of chosen edge words and its cardinality counts the corresponding directed edges.",
+      "dependencies": "The equivalence between edge words and directed edges preserves both cardinality and the set of positive walks.",
+      "hypotheses": "The witness must be a subgraph with walk uniqueness at every positive length.",
+      "nonvacuity": "The empty set is feasible, giving a finite nonempty family over which attainment can be meaningfully required.",
+      "quantifiers": "For each positive pair, the existential edge set may depend on both inputs and must attain their candidate value.",
+      "scope_and_credit": "The largest number of edges is defined before Theorem I.1 on printed page two and is the objective of Problem I.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Edge sets may contain loops whenever walk uniqueness holds. Isolated vertices have no effect on the bound.",
+      "clause": "universal-upper-bound",
+      "conclusion": "Every feasible cardinality is at most the candidate value. Combined with attainment this identifies the exact maximum.",
+      "definitions": "The left side counts feasible directed edges and the right side is the same candidate used in attainment.",
+      "dependencies": "The order is natural number order on cardinalities. Theorem I.3 and Lemma III.2 supply background on different scopes.",
+      "hypotheses": "The comparison requires walk uniqueness and imposes no ordered partition or acyclicity condition.",
+      "nonvacuity": "The bound applies to all feasible edge sets, including the attaining set where equality holds.",
+      "quantifiers": "The upper bound applies to every selected edge set at each positive pair of parameters.",
+      "scope_and_credit": "The conclusion follows the maximum in Problem I.2. The Trureturing threshold construction supplies lower bound evidence only.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "42ab14f96aac07b4a48f96e20f43b326c14c130e2e3c45f81d25e55ca5d3291d",
+  "repository": "lean4human/L4H-20261212-191255-2FA3-ExactMaximumEdgesInPathUniqueDeBruijnSubgraphs",
+  "reviewer_operation": "site-review-vcT20hOypoEcZiWQJKokHGmqhm4bu2D661q9KgXlzzo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Problem I.2 fixes the finite extremum on all positive pairs. Printed page two supplies the graph and walk definitions, including directed overlap and loops, every positive length, and arbitrary ordered endpoints. The frozen Lean clauses preserve these details and impose both attainment and the upper bound for every feasible edge set. The frozen statement requires an exact value rule, and Lean checks its extremal specification. The dimension one result and asymptotic estimates give partial or related results with their own citations.",
+  "source_digest": "c3c783a975552ca3c68f136c3634ab3594266457f01566962f593294428cdd89",
+  "target_id": "proposition"
+}

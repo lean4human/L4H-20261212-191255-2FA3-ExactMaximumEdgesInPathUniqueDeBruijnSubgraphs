@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The alphabet size $q$ and the dimension $d$ range independently over all positive integers.",
+      "id": "positive-parameters",
+      "lean_fragment": "∀ (q d : ℕ), 0 < q → 0 < d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $q$ and $d$ be positive integers and set $[q]=\\{1,\\ldots,q\\}$. The directed de Bruijn graph $B_{q,d}$ has vertex set $[q]^d$.",
+      "id": "alphabet-and-vertices",
+      "lean_fragment": "let Vertex := Fin d → Fin q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It has an edge from $(v_1,\\ldots,v_d)$ to $(w_1,\\ldots,w_d)$ exactly when $v_{i+1}=w_i$ for every integer $i$ with $1\\le i<d$. This rule allows loops.",
+      "id": "directed-edges",
+      "lean_fragment": "let EdgeWord := Fin (d + 1) → Fin q\n      let source : EdgeWord → Vertex := fun e i => e i.castSucc\n      let target : EdgeWord → Vertex := fun e i => e i.succ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A walk is a sequence of $k+1$ vertices with an edge from each vertex to the next. Vertices of a walk may repeat.",
+      "id": "walks",
+      "lean_fragment": "let isWalk (edges : Finset EdgeWord) (k : ℕ)\n          (walk : Fin (k + 1) → Vertex) : Prop :=\n        ∀ step : Fin k, ∃ e ∈ edges,\n          source e = walk step.castSucc ∧ target e = walk step.succ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subdigraph is path-unique if, for every positive integer $k$ and every ordered pair of vertices, there is at most one directed walk of length $k$ from the first vertex to the second.",
+      "id": "walk-uniqueness",
+      "lean_fragment": "let pathUnique (edges : Finset EdgeWord) : Prop :=\n        ∀ (k : ℕ), 0 < k → ∀ (u v : Fin (k + 1) → Vertex),\n          isWalk edges k u → isWalk edges k v →\n          u 0 = v 0 → u (Fin.last k) = v (Fin.last k) → u = v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine the exact maximum number $\\gamma(q,d)$ of edges in a path-unique subdigraph of $B_{q,d}$ for every pair $(q,d)$ of positive integers. Give a rule that yields the exact value $g(q,d)$ from the parameters.",
+      "id": "candidate-exact-value",
+      "lean_fragment": "∃ value : ℕ → ℕ → ℕ,\n    ∀ (q d : ℕ), 0 < q → 0 < d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each pair, prove that some path-unique subdigraph has $g(q,d)$ edges",
+      "id": "attainment",
+      "lean_fragment": "(∃ edges : Finset EdgeWord, pathUnique edges ∧ edges.card = value q d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every path-unique subdigraph has at most $g(q,d)$ edges.",
+      "id": "universal-upper-bound",
+      "lean_fragment": "∀ edges : Finset EdgeWord, pathUnique edges → edges.card ≤ value q d",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3226da689a61d6f8cd6c25253d384d7723a7ae20",
+  "reading": {
+    "en": {
+      "contribution": "This entry asks for a rule yielding the exact maximum for every positive alphabet size and dimension. The Lean proposition specifies the maximum through an attaining subgraph and an upper bound for every subgraph with walk uniqueness.",
+      "credit": "Jiacheng Cao, Xin Wei, and Xiande Zhang state the finite graph question in the first preprint version. They credit Hofmeister and coauthors with the equivalent minimum label set problem and Huang and Zhan with the exact result in dimension one. Trureturing contributes finite and asymptotic lower bounds.",
+      "motivation": "The full capacity DNA labeling problem leads to the exact maximum edge count in a de Bruijn subgraph whose directed walks of each fixed length are determined by their endpoints.",
+      "statement": "Let $q$ and $d$ be positive integers and set $[q]=\\{1,\\ldots,q\\}$. The directed de Bruijn graph $B_{q,d}$ has vertex set $[q]^d$. It has an edge from $(v_1,\\ldots,v_d)$ to $(w_1,\\ldots,w_d)$ exactly when $v_{i+1}=w_i$ for every integer $i$ with $1\\le i<d$. This rule allows loops.\n\nA subdigraph is path-unique if, for every positive integer $k$ and every ordered pair of vertices, there is at most one directed walk of length $k$ from the first vertex to the second. A walk is a sequence of $k+1$ vertices with an edge from each vertex to the next. Vertices of a walk may repeat.\n\nDetermine the exact maximum number $\\gamma(q,d)$ of edges in a path-unique subdigraph of $B_{q,d}$ for every pair $(q,d)$ of positive integers. Give a rule that yields the exact value $g(q,d)$ from the parameters. For each pair, prove that some path-unique subdigraph has $g(q,d)$ edges and that every path-unique subdigraph has at most $g(q,d)$ edges.",
+      "title": "Exact Maximum Edge Count of Path-Unique de Bruijn Subgraphs"
+    },
+    "zh": {
+      "contribution": "题面要求给出适用于所有正字母表大小和正维数的精确求值规则。Lean 命题用可达性和对所有具游走唯一性的子图成立的上界刻画该最大值。",
+      "credit": "Jiacheng Cao、Xin Wei 和 Xiande Zhang 在预印本第一版明确提出有限图求值问题。原文将等价的最小标记集问题归功于 Hofmeister 等人，将一维结果归功于 Huang 和 Zhan。Trureturing 给出了有限情形和渐近情形的下界。",
+      "motivation": "满容量标记问题可转化为德布鲁因子图的极值问题。在这种子图中，给定任一正游走长度及起终点，至多存在一条相应的有向游走。",
+      "statement": "设 $q$ 和 $d$ 为正整数，记 $[q]=\\{1,\\ldots,q\\}$。有向德布鲁因图 $B_{q,d}$ 的顶点集为 $[q]^d$。从 $(v_1,\\ldots,v_d)$ 到 $(w_1,\\ldots,w_d)$ 有一条有向边，当且仅当对每个满足 $1\\le i<d$ 的整数 $i$ 都有 $v_{i+1}=w_i$。这一规则允许自环。\n\n若对每个正整数 $k$ 及每个有序顶点对，从第一个顶点到第二个顶点的长度为 $k$ 的有向游走至多有一条，则称子图具有游走唯一性。长度为 $k$ 的游走由 $k+1$ 个顶点组成，每个顶点到其后继顶点均有一条有向边。游走中的顶点可以重复。\n\n对每对正整数 $(q,d)$，求 $B_{q,d}$ 中具有游走唯一性的子图的精确最大边数 $\\gamma(q,d)$。给出由参数求得精确值 $g(q,d)$ 的规则，并证明对每对参数都存在恰有 $g(q,d)$ 条边的合规子图，且所有合规子图都至多有 $g(q,d)$ 条边。",
+      "title": "具游走唯一性的德布鲁因子图的精确最大边数"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-191255-2FA3-ExactMaximumEdgesInPathUniqueDeBruijnSubgraphs",
+  "review_scope": {
+    "boundary_cases": "Dimension one permits every ordered pair as a base edge. Equal walk endpoints and repeated vertices are allowed, and a one-letter alphabet is included. The zero parameter cases are outside the scope.",
+    "correspondence": {
+      "conclusion": "A uniform candidate value is attained and bounds every feasible edge set. A complete reader-facing answer must give the exact value rule.",
+      "correspondence": "Zero-based finite words identify with the paper words. A positive-dimensional overlap pair corresponds to one edge word, and isolated vertices can be adjoined without changing any positive walks or edge counts.",
+      "definitions": "Printed page two defines the overlap digraph, length of a walk, and uniqueness for each positive length and ordered endpoint pair.",
+      "hypotheses": "Alphabet size and dimension are positive. For every positive length, the two candidate walks use the same edge set and have identical ordered endpoints.",
+      "reviewer": "site-review-vcT20hOypoEcZiWQJKokHGmqhm4bu2D661q9KgXlzzo",
+      "scope": "This is the finite problem at all positive sizes and dimensions. The equivalent minimum full-capacity label problem for lengths at least two is credited to Hofmeister and coauthors. The asymptotic gain and exact limit density questions have separate conclusions.",
+      "source_statement": "Cao, Wei, and Zhang ask on printed page three, in Problem I.2, to find the finite maximum edge count at every positive pair of parameters."
+    },
+    "dependencies": "The target imports Mathlib for finite types and finite sets. The source correspondence uses the paper graph definitions and the edge-word identification on printed pages two and three.",
+    "domains": "Parameters and all counts are natural numbers. Vertices and directed edges are finite words, and the walk positions are indexed from zero through its length.",
+    "nonvacuity": "The empty selected edge set is feasible for every positive pair, and the graph also contains a constant-word loop. Finiteness yields existence of a maximum, while the paper asks for its exact value.",
+    "preparer": "site-publication-3226da689a61d6f8cd6c25253d384d7723a7ae20",
+    "reviewer": "site-review-vcT20hOypoEcZiWQJKokHGmqhm4bu2D661q9KgXlzzo",
+    "source_sha256": "c3c783a975552ca3c68f136c3634ab3594266457f01566962f593294428cdd89",
+    "target_digest": "6671462ed9e265383cb7ca20720161517f6cacc81ebb8db2cfe2927e77a5e1cd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jiacheng Cao",
+      "Xin Wei",
+      "Xiande Zhang"
+    ],
+    "locator": "Page three of the first preprint version, Section One, Problem One dot Two. Definitions One dot One and One dot Two are on page two.",
+    "path": "README.md",
+    "prior_credit": "Cao, Wei, and Zhang pose the finite graph question in this preprint as a reformulation of the corresponding minimum label set problem attributed to Hofmeister and coauthors. The preprint credits Huang and Zhan with the exact dimension-one case. Cao, Wei, and Zhang prove asymptotic bounds and a comparison with ordered multipartite subgraphs. Trureturing supplies a threshold construction and lower bounds.",
+    "revision": "3226da689a61d6f8cd6c25253d384d7723a7ae20",
+    "sha256": "c3c783a975552ca3c68f136c3634ab3594266457f01566962f593294428cdd89"
+  },
+  "source_digest": "c3c783a975552ca3c68f136c3634ab3594266457f01566962f593294428cdd89",
+  "sources": {
+    "README.md": {
+      "sha256": "c3c783a975552ca3c68f136c3634ab3594266457f01566962f593294428cdd89"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ value : ℕ → ℕ → ℕ,\n    ∀ (q d : ℕ), 0 < q → 0 < d →\n      let Vertex := Fin d → Fin q\n      let EdgeWord := Fin (d + 1) → Fin q\n      let source : EdgeWord → Vertex := fun e i => e i.castSucc\n      let target : EdgeWord → Vertex := fun e i => e i.succ\n      let isWalk (edges : Finset EdgeWord) (k : ℕ)\n          (walk : Fin (k + 1) → Vertex) : Prop :=\n        ∀ step : Fin k, ∃ e ∈ edges,\n          source e = walk step.castSucc ∧ target e = walk step.succ\n      let pathUnique (edges : Finset EdgeWord) : Prop :=\n        ∀ (k : ℕ), 0 < k → ∀ (u v : Fin (k + 1) → Vertex),\n          isWalk edges k u → isWalk edges k v →\n          u 0 = v 0 → u (Fin.last k) = v (Fin.last k) → u = v\n      (∃ edges : Finset EdgeWord, pathUnique edges ∧ edges.card = value q d) ∧\n        ∀ edges : Finset EdgeWord, pathUnique edges → edges.card ≤ value q d\n",
+    "state": "preparing",
+    "target_digest": "6671462ed9e265383cb7ca20720161517f6cacc81ebb8db2cfe2927e77a5e1cd"
+  },
+  "target_id": "proposition"
+}
